@@ -41,6 +41,10 @@ jobs:
       - name: Build documentation
         run: mkdocs build --strict --site-dir site
 
+      - name: Add build metadata
+        run: |
+          printf 'commit=%s\nrun=%s\nbuilt_at=%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > site/build.txt
+
       - name: Configure Pages
         uses: actions/configure-pages@v6
 
